@@ -36,16 +36,16 @@ OC.L10N.register(
     "Skip file completely" : "Datei komplett überspringen",
     "Notifications" : "Benachrichtigungen",
     "The asynchronous OCR process will send Nextcloud notifications. Use these settings to control them." : "Der asynchrone OCR-Prozess sendet Nextcloud-Benachrichtigungen. Diese Einstellungen verwenden, um die Benachrichtigungen zu steuern.",
-    "Skip notifications for ocrmypdf error code 2 (for example digitally signed PDFs)" : "Benachrichtigungen für den ocrmypdf-Fehlercode 2 (z. B. digital signierte PDFs) überspringen",
+    "Skip notifications for ocrmypdf error code 2 (for example digitally signed PDFs)" : "Benachrichtigungen für den ocrmypdf-Fehlercode 2 (z. B. digital signierte PDFs) überspringen",
     "Skip for invalid PDFs" : "Überspringen für ungültige PDFs",
-    "Skip notifications for ocrmypdf error code 8 (for example password protected PDFs)" : "Benachrichtigungen für den ocrmypdf-Fehlercode 8 überspringen (z. B. passwortgeschützte PDFs)",
+    "Skip notifications for ocrmypdf error code 8 (for example password protected PDFs)" : "Benachrichtigungen für den ocrmypdf-Fehlercode 8 überspringen (z. B. passwortgeschützte PDFs)",
     "Skip for encrypted PDFs" : "Überspringen für verschlüsselte PDFs",
     "Send a notification when OCR processing completes successfully." : "Eine Benachrichtigung senden, wenn die OCR-Verarbeitung erfolgreich abgeschlossen wurde.",
     "Send success notification" : "Erfolgsbenachrichtigung senden",
     "Other settings" : "Andere Einstellungen",
     "Try to remove colored backgrounds before OCR. Compatible only with ocrmypdf versions prior to 13 and incompatible with redo OCR mode." : "Es wird versucht, farbige Hintergründe vor der Texterkennung (OCR) zu entfernen. Kompatibel nur mit ocrmypdf-Versionen vor 13 und inkompatibel mit dem Redo-OCR-Modus.",
     "Remove background" : "Hintergrund entfernen",
-    "Keep the original file as a version labeled Before OCR and exclude it from automatic expiration." : "Die Originaldatei als Version mit der Bezeichnung “Vor OCR“ aufbewahren und vom automatischen Ablauf ausschließen.",
+    "Keep the original file as a version labeled Before OCR and exclude it from automatic expiration." : "Die Originaldatei als Version mit der Bezeichnung \"Vor OCR\" aufbewahren und vom automatischen Ablauf ausschließen.",
     "Keep original file version" : "Ursprüngliche Dateiversion beibehalten",
     "Restore the original modification date on the new file version for consistent sorting." : "Das ursprüngliche Änderungsdatum der neuen Dateiversion für eine konsistente Sortierung wiederherstellen.",
     "Keep original file modification date" : "Ursprüngliches Dateiänderungsdatum beibehalten",
@@ -54,6 +54,6 @@ OC.L10N.register(
     "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Zusätzliche ocrmypdf-Argumente hier übergeben. Sie werden genau wie eingegeben an die Befehlszeilenschnittstelle (CLI) weitergeleitet.",
     "Custom ocrMyPdf CLI arguments" : "Benutzerdefinierte ocrMyPdf-Argumente der Befehlszeilenschnittstelle",
     "Workflow settings JSON value cannot be parsed" : "JSON-Wert der Workflow-Einstellungen kann nicht geparst werden",
-    "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Die Originaldatei als Version mit der Bezeichnung “Vor Texterkennung (OC)“ beibehalten und vom automatischen Ablauf ausschließen."
+    "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Die Originaldatei als Version mit der Bezeichnung \"Vor Texterkennung (OC)\" beibehalten und vom automatischen Ablauf ausschließen."
 },
 "nplurals=2; plural=(n != 1);");
