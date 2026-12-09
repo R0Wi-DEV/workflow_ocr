@@ -80,6 +80,7 @@ class CustomCliArgsPolicyTest extends TestCase {
 			['--optimize=3'],
 			['--title "My Document" --author "John @ Doe"'],
 			['--title=@not-a-file'],
+			['--title "Single - dash"'],
 			['--pdfa-image-compression lossless'],
 			['--tesseract-timeout 300 --tesseract-oem 1 --tesseract-pagesegmode 6'],
 			['$(id) `id` | & > <'],
@@ -96,6 +97,10 @@ class CustomCliArgsPolicyTest extends TestCase {
 			// Executes arbitrary python code
 			['--plugin /var/www/html/data/user/files/evil.py', '--plugin'],
 			['--plugin=/tmp/evil.py', '--plugin=/tmp/evil.py'],
+			// The remote backend splits the argument string at every '--'
+			['--title "x --plugins /tmp/evil.py --y"', 'x --plugins /tmp/evil.py --y'],
+			['--title=a--sidecar', '--title=a--sidecar'],
+			['--author "A -- B"', 'A -- B'],
 			// ocrmypdf accepts unambiguous abbreviations of long options
 			['--plug /tmp/evil.py', '--plug'],
 			['--side /tmp/x', '--side'],
