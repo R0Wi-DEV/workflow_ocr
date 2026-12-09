@@ -109,6 +109,7 @@
 		<div>
 			<NcTextField :value.sync="model.customCliArgs"
 				:label="t('workflow_ocr', 'Custom ocrMyPdf CLI arguments')"
+				:helper-text="t('workflow_ocr', 'Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation).')"
 				ref="customCliArgs">
 			</NcTextField>
 		</div>

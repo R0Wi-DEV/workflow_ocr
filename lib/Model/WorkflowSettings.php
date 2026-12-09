@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace OCA\WorkflowOcr\Model;
 
 use InvalidArgumentException;
+use OCA\WorkflowOcr\OcrProcessors\CustomCliArgsPolicy;
 
 class WorkflowSettings {
 	public const OCR_MODE_SKIP_TEXT = 0;
@@ -185,7 +186,7 @@ class WorkflowSettings {
 		$this->setProperty($this->keepOriginalFileVersion, $data, 'keepOriginalFileVersion', fn ($value) => is_bool($value), $strict, $onInvalidValue);
 		$this->setProperty($this->keepOriginalFileDate, $data, 'keepOriginalFileDate', fn ($value) => is_bool($value), $strict, $onInvalidValue);
 		$this->setProperty($this->sendSuccessNotification, $data, 'sendSuccessNotification', fn ($value) => is_bool($value), $strict, $onInvalidValue);
-		$this->setProperty($this->customCliArgs, $data, 'customCliArgs', fn ($value) => self::isValidCustomCliArgs($value), $strict, $onInvalidValue);
+		$this->setProperty($this->customCliArgs, $data, 'customCliArgs', fn ($value) => self::isValidCustomCliArgs($value), $strict, $onInvalidValue, fn ($value) => self::getCustomCliArgsError($value));
 	}
 
 	/**
@@ -202,9 +203,12 @@ class WorkflowSettings {
 	 * deserializing settings which were already stored/validated in the past, so that
 	 * validation rules added later don't break already existing workflows.
 	 *
+	 * If given, $describeInvalidValue may return a more detailed reason for an invalid value,
+	 * which is appended to the exception message.
+	 *
 	 * @throws InvalidArgumentException If the value stored under $key is invalid and $strict is true
 	 */
-	private function setProperty(array|bool|int|string & $property, array $jsonData, string $key, ?callable $dataCheck, bool $strict = true, ?callable $onInvalidValue = null): void {
+	private function setProperty(array|bool|int|string & $property, array $jsonData, string $key, ?callable $dataCheck, bool $strict = true, ?callable $onInvalidValue = null, ?callable $describeInvalidValue = null): void {
 		if (!array_key_exists($key, $jsonData)) {
 			return;
 		}
@@ -218,7 +222,8 @@ class WorkflowSettings {
 				}
 				return;
 			}
-			throw new InvalidArgumentException('Invalid value for setting \'' . $key . '\'');
+			$reason = $describeInvalidValue !== null ? $describeInvalidValue($value) : null;
+			throw new InvalidArgumentException('Invalid value for setting \'' . $key . '\'' . ($reason !== null ? ': ' . $reason : ''));
 		}
 
 		$property = $value;
@@ -264,15 +269,37 @@ class WorkflowSettings {
 	/**
 	 * Validates the custom ocrmypdf CLI arguments. The value is passed to the ocrmypdf
 	 * commandline (see CommandLineUtils, where every argument is quoted if needed), so
-	 * we only make sure here that it's a reasonably sized, single line string without
-	 * any control characters.
+	 * it has to be a reasonably sized, single line string without any control characters.
+	 * Additionally, every argument must be allowed by CustomCliArgsPolicy: ocrmypdf
+	 * options like '--plugin' or '--sidecar' must never be controlled by a user.
 	 *
 	 * @param mixed $value
 	 * @return bool
 	 */
 	private static function isValidCustomCliArgs($value): bool {
-		return is_string($value)
-			&& strlen($value) <= self::CUSTOM_CLI_ARGS_MAX_LENGTH
-			&& preg_match('/[\x00-\x1F\x7F]/', $value) !== 1;
+		return self::getCustomCliArgsError($value) === null;
+	}
+
+	/**
+	 * Returns the reason why $value is not a valid custom CLI arguments value or null
+	 * if it's valid.
+	 *
+	 * @param mixed $value
+	 */
+	private static function getCustomCliArgsError($value): ?string {
+		if (!is_string($value)) {
+			return 'value must be a string';
+		}
+		if (strlen($value) > self::CUSTOM_CLI_ARGS_MAX_LENGTH) {
+			return 'value must not be longer than ' . self::CUSTOM_CLI_ARGS_MAX_LENGTH . ' characters';
+		}
+		if (preg_match('/[\x00-\x1F\x7F]/', $value) === 1) {
+			return 'value must not contain control characters';
+		}
+		$disallowedArgument = CustomCliArgsPolicy::getFirstDisallowedArgument($value);
+		if ($disallowedArgument !== null) {
+			return 'argument \'' . $disallowedArgument . '\' is not allowed';
+		}
+		return null;
 	}
 }
