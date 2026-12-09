@@ -93,6 +93,9 @@ input. These guards exist and must all be kept:
   `@file` reads arguments from a file; ocrmypdf accepts abbreviated long options). Used by
   `WorkflowSettings` (save time, strict) and `CommandLineUtils` (runtime, drops all custom
   args). An allowed name must never be a prefix of a dangerous option.
+  Tokens containing `--` anywhere but as an option prefix are rejected too: the remote
+  backend does **not** use ocrmypdf's parser but splits the string at every `--` into API
+  kwargs, so `--title "x --plugins /y.py"` would otherwise smuggle in an option.
 
 Never widen these without a test in `tests/Unit/OcrProcessors/CommandLineUtilsTest.php`,
 `tests/Unit/OcrProcessors/CustomCliArgsPolicyTest.php` and
