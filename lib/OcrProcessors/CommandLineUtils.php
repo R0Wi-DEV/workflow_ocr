@@ -38,6 +38,13 @@ class CommandLineUtils implements ICommandLineUtils {
 	 */
 	private const LANGUAGE_CODE_REGEX = '/^[A-Za-z][A-Za-z0-9_\/]{0,31}$/';
 
+	/**
+	 * Characters which are safe to pass to the shell without any quoting. Everything which
+	 * doesn't match this pattern gets quoted via escapeshellarg() before it's added to the
+	 * commandline (see escapeArgumentIfNeeded()).
+	 */
+	private const SAFE_ARGUMENT_REGEX = '/^[A-Za-z0-9_\-=+.,:\/%@]+$/';
+
 	private static $ocrModeToCmdParameterMapping = [
 		WorkflowSettings::OCR_MODE_SKIP_TEXT => '--skip-text',
 		WorkflowSettings::OCR_MODE_REDO_OCR => '--redo-ocr',
@@ -85,7 +92,7 @@ class CommandLineUtils implements ICommandLineUtils {
 
 		if ($isLocalExecution && $sidecarFile !== null) {
 			// Save recognized text in tempfile
-			$args[] = '--sidecar ' . $sidecarFile;
+			$args[] = '--sidecar ' . $this->escapeArgumentIfNeeded($sidecarFile);
 		}
 
 		$resultArgs = array_filter(array_merge(
@@ -97,10 +104,45 @@ class CommandLineUtils implements ICommandLineUtils {
 		return implode(' ', $resultArgs);
 	}
 
+	/**
+	 * Splits the user supplied custom CLI arguments into single tokens and makes sure that
+	 * every token which contains anything but harmless characters is properly quoted. The
+	 * resulting string is concatenated into a shell commandline (see OcrMyPdfBasedProcessor)
+	 * and is also sent to the remote backend, so no token must ever be able to escape its
+	 * argument context.
+	 *
+	 * Tokens which consist of harmless characters only are returned as they are so that
+	 * the resulting commandline stays identical to what it was for all valid inputs.
+	 *
+	 * If any of the arguments is not allowed by CustomCliArgsPolicy (e.g. '--plugin'), the
+	 * custom arguments are dropped completely. This is enforced here in addition to the
+	 * WorkflowSettings validation as defense in depth, e.g. for workflows that were stored
+	 * before this validation was introduced.
+	 */
 	private function escapeCustomCliArgs(string $customCliArgs): string {
-		$customCliArgs = str_replace('&&', '', $customCliArgs);
-		$customCliArgs = str_replace(';', '', $customCliArgs);
-		return $customCliArgs;
+		$disallowedArgument = CustomCliArgsPolicy::getFirstDisallowedArgument($customCliArgs);
+		if ($disallowedArgument !== null) {
+			$this->logger->warning('Ignoring custom ocrmypdf CLI arguments because they contain the argument {argument} which is not allowed', [
+				'argument' => $disallowedArgument,
+				'customCliArgs' => $customCliArgs,
+			]);
+			return '';
+		}
+
+		$tokens = CustomCliArgsPolicy::tokenize($customCliArgs);
+		return implode(' ', array_map(fn ($token) => $this->escapeArgumentIfNeeded($token), $tokens));
+	}
+
+	/**
+	 * Returns the given commandline argument unchanged if it only consists of characters
+	 * which have no special meaning for the shell. Everything else is quoted via
+	 * escapeshellarg() so that it's passed to ocrmypdf as a single, literal argument.
+	 */
+	private function escapeArgumentIfNeeded(string $argument): string {
+		if (preg_match(self::SAFE_ARGUMENT_REGEX, $argument) === 1) {
+			return $argument;
+		}
+		return escapeshellarg($argument);
 	}
 
 	/**
