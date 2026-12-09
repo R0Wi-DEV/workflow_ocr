@@ -394,25 +394,16 @@ class PdfOcrProcessorTest extends TestCase {
 	public function testMaliciousCustomCliArgsAreQuotedInCommand() {
 		$this->command->expects($this->once())
 			->method('setCommand')
-			->with('ocrmypdf -q --skip-text --sidecar /tmp/sidecar.txt --output-type pdf \'$(touch\' \'/tmp/pwned)\' - - || exit $? ; cat');
+			->with('ocrmypdf -q --skip-text --output-type pdf \'$(touch\' \'/tmp/pwned)\' - - || exit $? ; cat');
 		$this->command->expects($this->once())
 			->method('execute')
 			->willReturn(true);
 		$this->command->expects($this->once())
 			->method('getOutput')
 			->willReturn('someOcrContent');
-		$this->command->expects($this->once())
-			->method('getExitCode')
-			->willReturn(0);
-		$this->sidecarFileAccessor->expects($this->once())
-			->method('getSidecarFileContent')
-			->willReturn('someOcrContent');
-		$this->sidecarFileAccessor->expects($this->once())
-			->method('getOrCreateSidecarFile')
-			->willReturn('/tmp/sidecar.txt');
 
 		$workflowSettings = new WorkflowSettings('{"customCliArgs": "--output-type pdf $(touch /tmp/pwned)"}');
-		$processor = new PdfOcrProcessor($this->command, $this->logger, $this->sidecarFileAccessor, $this->commandLineUtils, $this->phpNative);
+		$processor = new PdfOcrProcessor($this->command, $this->logger, $this->sidecarFileAccessor, $this->commandLineUtils);
 		$processor->ocrFile($this->fileBefore, $workflowSettings, $this->defaultGlobalSettings);
 	}
 

@@ -671,7 +671,7 @@ class OcrServiceTest extends TestCase {
 			->with($this->anything(), $this->callback(function (WorkflowSettings $settings) {
 				return $settings->getCustomCliArgs() === '';
 			}), $this->anything())
-			->willReturn(new OcrProcessorResult(true, $content, 'some recognized text'));
+			->willReturn(new OcrProcessorResult($content, 'pdf', 'some recognized text'));
 
 		$this->logger->expects($this->once())
 			->method('warning')
