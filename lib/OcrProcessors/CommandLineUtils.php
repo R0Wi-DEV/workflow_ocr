@@ -113,38 +113,24 @@ class CommandLineUtils implements ICommandLineUtils {
 	 *
 	 * Tokens which consist of harmless characters only are returned as they are so that
 	 * the resulting commandline stays identical to what it was for all valid inputs.
+	 *
+	 * If any of the arguments is not allowed by CustomCliArgsPolicy (e.g. '--plugin'), the
+	 * custom arguments are dropped completely. This is enforced here in addition to the
+	 * WorkflowSettings validation as defense in depth, e.g. for workflows that were stored
+	 * before this validation was introduced.
 	 */
 	private function escapeCustomCliArgs(string $customCliArgs): string {
-		$tokens = $this->tokenizeCustomCliArgs($customCliArgs);
+		$disallowedArgument = CustomCliArgsPolicy::getFirstDisallowedArgument($customCliArgs);
+		if ($disallowedArgument !== null) {
+			$this->logger->warning('Ignoring custom ocrmypdf CLI arguments because they contain the argument {argument} which is not allowed', [
+				'argument' => $disallowedArgument,
+				'customCliArgs' => $customCliArgs,
+			]);
+			return '';
+		}
+
+		$tokens = CustomCliArgsPolicy::tokenize($customCliArgs);
 		return implode(' ', array_map(fn ($token) => $this->escapeArgumentIfNeeded($token), $tokens));
-	}
-
-	/**
-	 * Splits a commandline string into single arguments, honoring single- and double quoted
-	 * values (e.g. '--title "My Document"' results in the two tokens '--title' and
-	 * 'My Document'). An unterminated quote is treated as a literal character; the resulting
-	 * token is quoted by escapeArgumentIfNeeded() anyway.
-	 *
-	 * @return string[]
-	 */
-	private function tokenizeCustomCliArgs(string $customCliArgs): array {
-		$matchCount = preg_match_all(
-			'/"([^"]*)"|\'([^\']*)\'|(\S+)/',
-			$customCliArgs,
-			$matches,
-			PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL
-		);
-
-		if (!$matchCount) {
-			return [];
-		}
-
-		$tokens = [];
-		foreach ($matches as $match) {
-			$tokens[] = $match[1] ?? $match[2] ?? $match[3] ?? '';
-		}
-
-		return $tokens;
 	}
 
 	/**
