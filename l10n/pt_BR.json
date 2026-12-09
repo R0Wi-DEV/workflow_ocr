@@ -43,6 +43,7 @@
     "Other settings" : "Outras configurações",
     "Try to remove colored backgrounds before OCR. Compatible only with ocrmypdf versions prior to 13 and incompatible with redo OCR mode." : "Tente remover fundos coloridos antes do OCR. Compatível apenas com versões do ocrmypdf anteriores à 13 e incompatível com o modo refazer OCR.",
     "Remove background" : "Remover plano de fundo",
+    "Keep the original file as a version labeled Before OCR and exclude it from automatic expiration." : "Mantenha o arquivo original como uma versão intitulada “Antes do OCR” e exclua-o da expiração automática.",
     "Keep original file version" : "Manter a versão original do arquivo",
     "Restore the original modification date on the new file version for consistent sorting." : "Restaure a data de modificação original na nova versão do arquivo para uma ordenação consistente.",
     "Keep original file modification date" : "Manter a data original de modificação do arquivo",
