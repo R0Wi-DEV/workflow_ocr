@@ -93,14 +93,50 @@ class WorkflowSettingsTest extends TestCase {
 		return [
 			// Control characters (newline, carriage return, NUL, ...) have no place in a
 			// commandline and could be used to obfuscate payloads
-			[json_encode(['customCliArgs' => "--dpi 300\nid"])],
-			[json_encode(['customCliArgs' => "--dpi 300\rid"])],
-			[json_encode(['customCliArgs' => "--dpi 300\0id"])],
+			[json_encode(['customCliArgs' => "--image-dpi 300\nid"])],
+			[json_encode(['customCliArgs' => "--image-dpi 300\rid"])],
+			[json_encode(['customCliArgs' => "--image-dpi 300\0id"])],
 			// Way too long
 			[json_encode(['customCliArgs' => str_repeat('a', 4097)])],
 			// Wrong type
 			['{"customCliArgs": 42}'],
-			['{"customCliArgs": ["--dpi", "300"]}'],
+			['{"customCliArgs": ["--image-dpi", "300"]}'],
+		];
+	}
+
+	/**
+	 * Regression test for argument injection via `customCliArgs`: only allow-listed
+	 * ocrmypdf options may be used, since options like '--plugin' (executes an arbitrary
+	 * Python file), '--sidecar' (writes to an arbitrary path) or '@file' (reads further
+	 * arguments from a file) must never be controlled by a user.
+	 */
+	#[DataProvider('dataProvider_testDisallowedCustomCliArgsAreRejected')]
+	public function testDisallowedCustomCliArgsAreRejected(string $customCliArgs, string $expectedDisallowedArgument) {
+		$this->expectException(InvalidArgumentException::class);
+		$this->expectExceptionMessage('Invalid value for setting \'customCliArgs\': argument \'' . $expectedDisallowedArgument . '\' is not allowed');
+		new WorkflowSettings(json_encode(['customCliArgs' => $customCliArgs]));
+	}
+
+	public static function dataProvider_testDisallowedCustomCliArgsAreRejected() {
+		return [
+			['--plugin /var/www/html/data/user/files/evil.py', '--plugin'],
+			['--plugin=/tmp/evil.py', '--plugin=/tmp/evil.py'],
+			['--plug /tmp/evil.py', '--plug'],
+			['--sidecar /var/www/html/evil.php', '--sidecar'],
+			['--image-dpi 300 --sidecar=/tmp/x', '--sidecar=/tmp/x'],
+			['@/var/www/html/data/user/files/args.txt', '@/var/www/html/data/user/files/args.txt'],
+			['--title @/tmp/args.txt', '@/tmp/args.txt'],
+			['--user-words /tmp/words.txt', '--user-words'],
+			['--user-patterns /tmp/patterns.txt', '--user-patterns'],
+			['--tesseract-config /tmp/config', '--tesseract-config'],
+			['--unpaper-args "--foo"', '--unpaper-args'],
+			['--keep-temporary-files', '--keep-temporary-files'],
+			['-k', '-k'],
+			['--jobs 256', '--jobs'],
+			['-j 256', '-j'],
+			['--language eng', '--language'],
+			['--', '--'],
+			['--dpi 300', '--dpi'],
 		];
 	}
 
@@ -113,7 +149,7 @@ class WorkflowSettingsTest extends TestCase {
 	public static function dataProvider_testValidCustomCliArgsAreAccepted() {
 		return [
 			[''],
-			['--dpi 300'],
+			['--image-dpi 300'],
 			['--output-type pdf'],
 			['--rotate-pages-threshold 8'],
 			['--title "My Document"'],
@@ -155,6 +191,19 @@ class WorkflowSettingsTest extends TestCase {
 		$this->assertEquals('', $workflowSettings->getCustomCliArgs());
 	}
 
+	public function testNonStrictModeFallsBackToDefaultOnDisallowedCustomCliArgs() {
+		$seen = [];
+		$workflowSettings = new WorkflowSettings(
+			'{"customCliArgs": "--image-dpi 300 --plugin /tmp/evil.py"}',
+			false,
+			function (string $key, $value) use (&$seen) {
+				$seen[$key] = $value;
+			}
+		);
+		$this->assertEquals('', $workflowSettings->getCustomCliArgs());
+		$this->assertEquals(['customCliArgs' => '--image-dpi 300 --plugin /tmp/evil.py'], $seen);
+	}
+
 	public function testNonStrictModeFallsBackToDefaultOnInvalidOcrMode() {
 		$workflowSettings = new WorkflowSettings('{"ocrMode": 42}', false);
 		$this->assertEquals(WorkflowSettings::OCR_MODE_SKIP_TEXT, $workflowSettings->getOcrMode());
@@ -166,8 +215,8 @@ class WorkflowSettingsTest extends TestCase {
 	}
 
 	public function testNonStrictModeStillAppliesValidValues() {
-		$workflowSettings = new WorkflowSettings('{"customCliArgs": "--dpi 300", "ocrMode": ' . WorkflowSettings::OCR_MODE_FORCE_OCR . '}', false);
-		$this->assertEquals('--dpi 300', $workflowSettings->getCustomCliArgs());
+		$workflowSettings = new WorkflowSettings('{"customCliArgs": "--image-dpi 300", "ocrMode": ' . WorkflowSettings::OCR_MODE_FORCE_OCR . '}', false);
+		$this->assertEquals('--image-dpi 300', $workflowSettings->getCustomCliArgs());
 		$this->assertEquals(WorkflowSettings::OCR_MODE_FORCE_OCR, $workflowSettings->getOcrMode());
 	}
 
@@ -186,7 +235,7 @@ class WorkflowSettingsTest extends TestCase {
 	public function testNonStrictModeDoesNotInvokeCallbackForValidValues() {
 		$called = false;
 		new WorkflowSettings(
-			'{"customCliArgs": "--dpi 300"}',
+			'{"customCliArgs": "--image-dpi 300"}',
 			false,
 			function () use (&$called) {
 				$called = true;
