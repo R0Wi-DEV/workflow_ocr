@@ -79,17 +79,24 @@ to the ExApp through `IApiClient` → `IAppApiWrapper::exAppRequest`.
 
 ### Security-sensitive code
 
-The `ocrmypdf` argument string is executed as a shell string locally. Two guards exist and
-must both be kept:
+The `ocrmypdf` argument string is executed as a shell string locally, and the OCR
+operation is available for user-scoped flows, so every setting is attacker-controlled
+input. These guards exist and must all be kept:
 
 - `LANGUAGE_CODE_REGEX` allow-list, duplicated in `Model\WorkflowSettings` (input
   validation) and `OcrProcessors\CommandLineUtils` (defense in depth for workflows stored
   before validation existed).
-- `CommandLineUtils::escapeCustomCliArgs` strips `&&` and `;` from user-supplied
-  `customCliArgs`.
+- `CommandLineUtils::escapeCustomCliArgs` splits user-supplied `customCliArgs` into tokens
+  and `escapeshellarg`s every token outside `SAFE_ARGUMENT_REGEX` (shell injection).
+- `OcrProcessors\CustomCliArgsPolicy` exact-match allow-list of `ocrmypdf` options for
+  `customCliArgs` (argument injection: `--plugin` runs Python, `--sidecar` writes files,
+  `@file` reads arguments from a file; ocrmypdf accepts abbreviated long options). Used by
+  `WorkflowSettings` (save time, strict) and `CommandLineUtils` (runtime, drops all custom
+  args). An allowed name must never be a prefix of a dangerous option.
 
-Never widen these without a test in `tests/Unit/OcrProcessors/CommandLineUtilsTest.php`
-and `tests/Unit/Model/WorkflowSettingsTest.php`.
+Never widen these without a test in `tests/Unit/OcrProcessors/CommandLineUtilsTest.php`,
+`tests/Unit/OcrProcessors/CustomCliArgsPolicyTest.php` and
+`tests/Unit/Model/WorkflowSettingsTest.php`.
 
 ### Wrappers
 

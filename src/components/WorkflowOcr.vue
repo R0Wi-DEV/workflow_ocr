@@ -167,7 +167,7 @@
 		<div>
 			<HelpTextWrapper
 				class="nccb-info-wrapper"
-				:help-text="t('workflow_ocr', 'Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered.')">
+				:help-text="t('workflow_ocr', 'Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation).')">
 				<NcTextField
 					ref="customCliArgs"
 					v-model="model.customCliArgs"
