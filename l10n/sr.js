@@ -36,7 +36,6 @@ OC.L10N.register(
     "Remove background" : "Уклони позадину",
     "Keep original file version" : "Задржи оригиналну верзију фајла",
     "Keep original file modification date" : "Задржи оригинални датум измене фајла",
-    "Custom ocrMyPdf CLI arguments" : "Произвољни ocrMyPdf CLI аргументи",
-    "Workflow settings JSON value cannot be parsed" : "Не може да се парсира JSON вредност Workflow подешавања"
+    "Custom ocrMyPdf CLI arguments" : "Произвољни ocrMyPdf CLI аргументи"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);");

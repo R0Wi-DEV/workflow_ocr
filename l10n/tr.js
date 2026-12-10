@@ -51,9 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Özgün dosya değiştirilme tarihi korunsun",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Tanınan yazının bulunduğu karakter tanıması yapılmış dosyanın yanında bir .txt sidecar dosyası oluşturur.",
     "Create sidecar text file" : "Sidecar yazı dosyası oluşturulsun",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Ek ocrmypdf argümanlarını buradan aktarın. Tam olarak yazıldığı gibi komut satırına iletilirler.",
     "Custom ocrMyPdf CLI arguments" : "Özel ocrMyPdf komut satırı parametreleri",
-    "Workflow settings JSON value cannot be parsed" : "İş akışı ayarları JSON değeri işlenemedi",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Özgün dosya sürümünü Before OC etiketiyle kaydedin ve otomatik geçerlilik sonu süresine katmayın."
 },
 "nplurals=2; plural=(n > 1);");

@@ -47,9 +47,7 @@
     "Keep original file modification date" : "Eredeti fájlmódosítási dátum megtartása",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Egy .txt segédfájl létrehozása az OCR-rel feldolgozott fájl mellett, amely a kinyert szöveget tartalmazza.",
     "Create sidecar text file" : "Segédszövegfájl létrehozása",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "További ocrmypdf argumentumok átadása itt. A megadott módon lesz továbbítva a CLI felé.",
     "Custom ocrMyPdf CLI arguments" : "Egyéni ocrMyPdf CLI argumentumok",
-    "Workflow settings JSON value cannot be parsed" : "A munkafolyamat-beállítások JSON-értéke nem dolgozható fel",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Az eredeti fájl megtartása „OCR előtti” címkéjű verzióként, és kivételként hozzáadás, hogy ne évüljön el automatikusan."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

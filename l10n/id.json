@@ -47,9 +47,7 @@
     "Keep original file modification date" : "Pertahankan tanggal modifikasi file asli",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Buat file teks pendamping .txt di samping file yang telah diproses OCR, berisi teks hasil ekstraksi.",
     "Create sidecar text file" : "Buat file teks pendamping",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Masukkan argumen ocrmypdf tambahan di sini. Argumen akan diteruskan ke CLI persis seperti yang dimasukkan.",
     "Custom ocrMyPdf CLI arguments" : "Argumen CLI ocrmypdf kustom",
-    "Workflow settings JSON value cannot be parsed" : "Nilai JSON pengaturan workflow tidak dapat diurai",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Simpan file asli sebagai versi berlabel Sebelum OCR dan kecualikan dari kedaluwarsa otomatis."
 },"pluralForm" :"nplurals=1; plural=0;"
 }

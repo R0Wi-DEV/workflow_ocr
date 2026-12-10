@@ -49,9 +49,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Išsaugoti originalią failo modifikavimo datą",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Sukurti lydimąjį .txt failą su ištrauktu tekstu šalia apdoroto failo.",
     "Create sidecar text file" : "Sukurti lydimąjį .txt failą",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Čia pateikite papildomus „ocrmypdf“ argumentus. Jie persiunčiami į CLI tiksliai tokie, kokie įvesti.",
     "Custom ocrMyPdf CLI arguments" : "Pasirinktiniai ocrMyPdf CLI argumentai",
-    "Workflow settings JSON value cannot be parsed" : "Darbo eigos nustatymų JSON reikšmės negalima išanalizuoti",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Išsaugokite originalų failą kaip versiją, pažymėtą „Prieš OC“, ir neįtraukite jo į automatinį galiojimo pabaigos datą."
 },
 "nplurals=4; plural=(n % 10 == 1 && (n % 100 > 19 || n % 100 < 11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? 1 : n % 1 != 0 ? 2: 3);");

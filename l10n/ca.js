@@ -51,9 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Conserva la data de modificació original del fitxer",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Crea un fitxer complementari .txt al costat del fitxer processat amb OCR que conté el text extret.",
     "Create sidecar text file" : "Crea un fitxer de text complementari",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Passeu aquí arguments addicionals d'ocrmypdf. Es transmeten a l'eina de línia d'ordres exactament tal com s'introdueixen.",
     "Custom ocrMyPdf CLI arguments" : "Arguments personalitzats de la línia d'ordres d'ocrMyPdf",
-    "Workflow settings JSON value cannot be parsed" : "No es pot analitzar el valor JSON dels paràmetres del flux de treball",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Conserva el fitxer original com una versió amb l'etiqueta «Before OC» i l'exclou de la caducitat automàtica."
 },
 "nplurals=2; plural=(n != 1);");

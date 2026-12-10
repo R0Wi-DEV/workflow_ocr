@@ -49,9 +49,7 @@ OC.L10N.register(
     "Keep original file modification date" : "ئەسلىدىكى ھۆججەتنىڭ ئۆزگەرتىش چېسلاسىنى ساقلا",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "OCR بىر-تەرەپ قىلغان ھۆججەتنىڭ يېنىغا چىقىرىپ ئېلىنغان تېكىستنى ئۆز-ئىچىگە ئالغان .txt ھۆججىتىنى قۇر",
     "Create sidecar text file" : "sidecar تېكىست ھۆججىتى قۇر",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "قوشۇمچە ocrmypdf ئارگۇمېنتلىرىنى بۇ يەرگە يوللاڭ. ئۇلار كىرگۈزۈلگەن شەكىلدە CLI غا يوللىنىدۇ.",
     "Custom ocrMyPdf CLI arguments" : "خاس ocrMyPdf CLI پارامىتېرلىرى",
-    "Workflow settings JSON value cannot be parsed" : "خىزمەت ئېقىمى تەڭشەكلىرى JSON قىممىتىنى تەھلىل قىلىشقا بولمايدۇ",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "ئەسلىدىكى ھۆججەتنى OC بەلگىسى قۇيۇلغان نۇسخىسى سۈپىتىدە ساقلاپ قال ھەمدە ئۇنى ئاپتۇماتىك ۋاقتى ئۆتۈشتىن مۇستەسنا قىل."
 },
 "nplurals=2; plural=(n != 1);");
