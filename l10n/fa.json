@@ -47,9 +47,7 @@
     "Keep original file modification date" : "نگه داشتن تاریخ اصلاح فایل اصلی",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "یک فایل جانبی .txt در کنار فایل پردازش شده OCR حاوی متن استخراج شده ایجاد کنید.",
     "Create sidecar text file" : "ایجاد فایل متنی جانبی",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "آرگومان‌های اضافی ocrmypdf را اینجا وارد کنید. این آرگومان‌ها دقیقاً همان‌طور که وارد شده‌اند به خط فرمان ارسال می‌شوند.",
     "Custom ocrMyPdf CLI arguments" : "آرگومان‌های سفارشی خط فرمان ocrMyPdf",
-    "Workflow settings JSON value cannot be parsed" : "مقدار JSON تنظیمات گردش کار قابل تجزیه نیست",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "فایل اصلی را به عنوان نسخه‌ای با برچسب «قبل از OC» نگه دارید و آن را از انقضای خودکار مستثنی کنید."
 },"pluralForm" :"nplurals=2; plural=(n > 1);"
 }

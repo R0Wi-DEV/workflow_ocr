@@ -36,7 +36,6 @@ OC.L10N.register(
     "Remove background" : "Ondoa mandharinyuma",
     "Keep original file version" : "Hifadhi toleo asili la faili ",
     "Keep original file modification date" : "Weka tarehe asili ya kurekebisha faili",
-    "Custom ocrMyPdf CLI arguments" : "Hoja maalum za ocrMyPdf CLI",
-    "Workflow settings JSON value cannot be parsed" : "Thamani ya JSON ya mipangilio ya mtiririko wa kazi haiwezi kusomwa"
+    "Custom ocrMyPdf CLI arguments" : "Hoja maalum za ocrMyPdf CLI"
 },
 "nplurals=2; plural=(n != 1);");
