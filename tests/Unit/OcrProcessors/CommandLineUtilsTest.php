@@ -176,6 +176,7 @@ class CommandLineUtilsTest extends TestCase {
 			['--title @/tmp/args.txt', '@/tmp/args.txt'],
 			['--title "x" \'@/tmp/args.txt\'', '@/tmp/args.txt'],
 			['"--plugin" /tmp/evil.py', '--plugin'],
+			['--title "x --plugins /tmp/evil.py --y"', 'x --plugins /tmp/evil.py --y'],
 			['--user-words /tmp/words.txt', '--user-words'],
 			['-k', '-k'],
 			['-rk', '-rk'],

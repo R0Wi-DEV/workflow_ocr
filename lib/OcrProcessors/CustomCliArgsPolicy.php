@@ -46,6 +46,10 @@ namespace OCA\WorkflowOcr\OcrProcessors;
  * it could resolve to that option with an ocrmypdf version which doesn't know the allowed
  * option itself (see CustomCliArgsPolicyTest).
  *
+ * Arguments containing '--' anywhere but at the start of an option are rejected too,
+ * because the remote backend splits the argument string at every '--' (see
+ * isAllowedArgument()).
+ *
  * Both the settings validation (WorkflowSettings) and the commandline creation
  * (CommandLineUtils) use this class, so that they always agree on how the value is split
  * into single arguments and which of them are allowed.
@@ -180,6 +184,15 @@ final class CustomCliArgsPolicy {
 		// ocrmypdf reads additional arguments from files given as '@<file>' (no matter
 		// at which position, so this also applies to values of other options)
 		if (str_starts_with($token, '@')) {
+			return false;
+		}
+
+		// The remote backend (workflow_ocr_backend) doesn't use ocrmypdf's argument parser
+		// but splits the whole argument string at every '--' and turns each part into an
+		// ocrmypdf API keyword argument. A '--' inside of a (quoted) value, e.g.
+		// '--title "x --plugins /tmp/evil.py"', would therefore smuggle in another option
+		// after our token based check. So '--' is only accepted as the prefix of an option.
+		if (str_contains(str_starts_with($token, '--') ? substr($token, 2) : $token, '--')) {
 			return false;
 		}
 
