@@ -1,16 +1,21 @@
 name: Backport
 on:
-  pull_request:
+  pull_request_target:
     types:
       - closed
       - labeled
 
 jobs:
   backport:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     name: Backport
+    if: github.event.pull_request.merged
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
       - name: Backport
         uses: tibdex/backport@v1.1.0
         with:
-          github_token: ${{ secrets.PERSONAL_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
