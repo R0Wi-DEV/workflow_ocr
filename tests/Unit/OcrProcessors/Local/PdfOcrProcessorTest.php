@@ -387,6 +387,26 @@ class PdfOcrProcessorTest extends TestCase {
 		$processor->ocrFile($this->fileBefore, $workflowSettings, $this->defaultGlobalSettings);
 	}
 
+	/**
+	 * Regression test for the OS command injection via 'customCliArgs': the resulting
+	 * command string must never contain unquoted shell metacharacters.
+	 */
+	public function testMaliciousCustomCliArgsAreQuotedInCommand() {
+		$this->command->expects($this->once())
+			->method('setCommand')
+			->with('ocrmypdf -q --skip-text --output-type pdf \'$(touch\' \'/tmp/pwned)\' - - || exit $? ; cat');
+		$this->command->expects($this->once())
+			->method('execute')
+			->willReturn(true);
+		$this->command->expects($this->once())
+			->method('getOutput')
+			->willReturn('someOcrContent');
+
+		$workflowSettings = new WorkflowSettings('{"customCliArgs": "--output-type pdf $(touch /tmp/pwned)"}');
+		$processor = new PdfOcrProcessor($this->command, $this->logger, $this->sidecarFileAccessor, $this->commandLineUtils);
+		$processor->ocrFile($this->fileBefore, $workflowSettings, $this->defaultGlobalSettings);
+	}
+
 	public function testThrowsOcrAlreadyDoneExceptionIfErrorCodeIsEquals6() {
 		$this->command->expects($this->once())
 			->method('setCommand')
