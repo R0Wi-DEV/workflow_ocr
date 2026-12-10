@@ -153,6 +153,8 @@ class WorkflowSettingsTest extends TestCase {
 			['--plugin=/tmp/evil.py', '--plugin=/tmp/evil.py'],
 			['--plug /tmp/evil.py', '--plug'],
 			['--sidecar /var/www/html/evil.php', '--sidecar'],
+			['--title "x --plugins /tmp/evil.py --y"', 'x --plugins /tmp/evil.py --y'],
+			['--title "--plugin"', '--plugin'],
 			['--image-dpi 300 --sidecar=/tmp/x', '--sidecar=/tmp/x'],
 			['@/var/www/html/data/user/files/args.txt', '@/var/www/html/data/user/files/args.txt'],
 			['--title @/tmp/args.txt', '@/tmp/args.txt'],
