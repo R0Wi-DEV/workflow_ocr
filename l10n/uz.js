@@ -36,7 +36,6 @@ OC.L10N.register(
     "Remove background" : "Fonni olib tashlash",
     "Keep original file version" : "Asl fayl versiyasini saqlang",
     "Keep original file modification date" : "Asl faylni o'zgartirish sanasini saqlang",
-    "Custom ocrMyPdf CLI arguments" : "Maxsus ocrMyPdf CLI argumentlari",
-    "Workflow settings JSON value cannot be parsed" : "Ish jarayoni sozlamalarida JSON qiymatini tahlil qilib bo‘lmaydi"
+    "Custom ocrMyPdf CLI arguments" : "Maxsus ocrMyPdf CLI argumentlari"
 },
 "nplurals=1; plural=0;");

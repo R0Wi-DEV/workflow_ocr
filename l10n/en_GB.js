@@ -51,9 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Keep original file's modification date",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Create a .txt sidecar file next to the OCR processed file containing the extracted text.",
     "Create sidecar text file" : "Create sidecar text file",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered.",
     "Custom ocrMyPdf CLI arguments" : "Custom ocrMyPdf CLI arguments",
-    "Workflow settings JSON value cannot be parsed" : "Workflow settings JSON value cannot be parsed",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Keep the original file as a version labeled Before OC and exclude it from automatic expiration."
 },
 "nplurals=2; plural=(n != 1);");

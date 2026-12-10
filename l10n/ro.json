@@ -48,9 +48,7 @@
     "Keep original file modification date" : "Păstrează data originală a modificării fișierului",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Creează lângă fișierul procesat cu OCR un fișier .txt însoțitor, care conține textul extras.",
     "Create sidecar text file" : "Creează un fișier text însoțitor",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Introdu aici argumente suplimentare pentru ocrmypdf. Ele sunt transmise către CLI exact cum le introduci.",
     "Custom ocrMyPdf CLI arguments" : "Argumente CLI personalizate pentru ocrMyPdf",
-    "Workflow settings JSON value cannot be parsed" : "Valoarea JSON a setărilor fluxului nu poate fi interpretată",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Păstrează fișierul original ca versiune etichetată „Before OC” și exclude-o de la expirarea automată."
 },"pluralForm" :"nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));"
 }
