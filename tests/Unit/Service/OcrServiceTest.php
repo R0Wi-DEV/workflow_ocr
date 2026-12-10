@@ -888,6 +888,36 @@ class OcrServiceTest extends TestCase {
 		$this->ocrService->runOcrProcessWithJobArgument($argument);
 	}
 
+	public function testRunOcrProcessWithJobArgumentIgnoresStoredDisallowedCustomCliArgs() {
+		// Workflows stored before the allow-list existed may contain options like '--plugin'.
+		// The job must still run, but without the disallowed custom arguments.
+		$argument = [
+			'fileId' => 42,
+			'uid' => 'admin',
+			'settings' => '{"customCliArgs": "--plugin /tmp/evil.py"}',
+		];
+
+		$this->globalSettingsService->method('getGlobalSettings')
+			->willReturn(new GlobalSettings());
+
+		$this->ocrProcessor->expects($this->once())
+			->method('ocrFile')
+			->with($this->anything(), $this->callback(function (WorkflowSettings $settings) {
+				return $settings->getCustomCliArgs() === '';
+			}), $this->anything())
+			->willReturn(new OcrProcessorResult(true, 'someFileContent', 'some recognized text'));
+
+		$this->logger->expects($this->once())
+			->method('warning')
+			->with($this->anything(), $this->callback(function (array $context) {
+				return ($context['key'] ?? null) === 'customCliArgs';
+			}));
+		$this->logger->expects($this->never())
+			->method('error');
+
+		$this->ocrService->runOcrProcessWithJobArgument($argument);
+	}
+
 	public function testRunOcrProcessWithJobArgumentLogsErrorAndSendsNotificationOnNotFound() {
 		// This will never be thrown in real live, it's just to test the error handling
 		$this->rootFolder->method('getFirstNodeById')
