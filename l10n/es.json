@@ -34,7 +34,6 @@
     "Remove background" : "Eliminar fondo",
     "Keep original file version" : "Mantener la versión original del archivo",
     "Keep original file modification date" : "Mantener la fecha de modificación original del archivo",
-    "Custom ocrMyPdf CLI arguments" : "Argumentos personalizados para el CLI de ocrMyPDF",
-    "Workflow settings JSON value cannot be parsed" : "El valor JSON de configuración del flujo de trabajo no puede ser analizado"
+    "Custom ocrMyPdf CLI arguments" : "Argumentos personalizados para el CLI de ocrMyPDF"
 },"pluralForm" :"nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"
 }

@@ -49,9 +49,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Διατήρηση αρχικής ημερομηνίας τροποποίησης αρχείου",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Δημιουργία ενός συνοδευτικού αρχείου (sidecar) .txt δίπλα στο επεξεργασμένο αρχείο OCR, το οποίο θα περιέχει το εξαχθέν κείμενο.",
     "Create sidecar text file" : "Δημιουργία συνοδευτικού αρχείου κειμένου",
-    "Pass additional ocrmypdf arguments here. They are forwarded to the CLI exactly as entered." : "Εισαγάγετε επιπλέον ορίσματα για το ocrmypdf εδώ. Προωθούνται στο CLI ακριβώς όπως έχουν πληκτρολογηθεί.",
     "Custom ocrMyPdf CLI arguments" : "Προσαρμοσμένα ορίσματα CLI για το ocrMyPdf",
-    "Workflow settings JSON value cannot be parsed" : "Η τιμή JSON των ρυθμίσεων ροής εργασίας δεν μπορεί να αναλυθεί",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Διατήρηση του αρχικού αρχείου ως έκδοσης με την ετικέτα Before OC και εξαίρεσή του από την αυτόματη λήξη."
 },
 "nplurals=2; plural=(n != 1);");

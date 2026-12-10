@@ -35,7 +35,6 @@ OC.L10N.register(
     "Remove background" : "حذف الخلفية",
     "Keep original file version" : "الاحتفاظ بنسخة من الملف الأصلي",
     "Keep original file modification date" : "أبقِ على تاريخ آخر تعديل للملف الأصلي",
-    "Custom ocrMyPdf CLI arguments" : "بارامترات مخصصة للأمر السطري ocrMyPdf  ",
-    "Workflow settings JSON value cannot be parsed" : "لم يمكن تحليل قيمة JSON لإعداد أتمتة سير العمل"
+    "Custom ocrMyPdf CLI arguments" : "بارامترات مخصصة للأمر السطري ocrMyPdf  "
 },
 "nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;");
