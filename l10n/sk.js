@@ -51,6 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Ponechať originálny dátum zmeny súboru",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Vytvoriť vedľa súboru spracovaného OCR sprievodný súbor .txt s extrahovaným textom.",
     "Create sidecar text file" : "Vytvoriť sprievodný textový súbor",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "Sem zadajte ďalšie argumenty ocrmypdf. Z bezpečnostných dôvodov je povolená iba podmnožina možností ocrmypdf (pozrite si dokumentáciu aplikácie).",
     "Custom ocrMyPdf CLI arguments" : "Vlastné parametre pre CLI ocrMyPdf",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Ponechať pôvodný súbor ako verziu označenú „Before OC“ a vylúčiť ju z automatického uplynutia platnosti."
 },
