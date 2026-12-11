@@ -49,6 +49,7 @@
     "Keep original file modification date" : "Оставить исходную дату изменения файла",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Создать рядом с файлом, обработанным OCR, сопутствующий файл .txt с извлечённым текстом.",
     "Create sidecar text file" : "Создать сопутствующий текстовый файл",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "Укажите здесь дополнительные аргументы ocrmypdf. По соображениям безопасности разрешена только часть параметров ocrmypdf (см. документацию приложения).",
     "Custom ocrMyPdf CLI arguments" : "Пользовательские аргументы OCRmyPDF CLI",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Сохранить исходный файл как версию с меткой Before OC и не удалять её автоматически по истечении срока хранения."
 },"pluralForm" :"nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);"
