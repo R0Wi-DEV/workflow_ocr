@@ -49,6 +49,7 @@
     "Keep original file modification date" : "Ursprüngliches Dateiänderungsdatum beibehalten",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Eine .txt als Filialdatei neben der OCR-verarbeiteten Datei erstellen, die den extrahierten Text enthält.",
     "Create sidecar text file" : "Filialdatei erstellen",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "Hier zusätzliche ocrmypdf-Argumente übergeben. Aus Sicherheitsgründen ist nur ein Teil der ocrmypdf-Optionen erlaubt (siehe App-Dokumentation).",
     "Custom ocrMyPdf CLI arguments" : "Benutzerdefinierte ocrMyPdf-Argumente der Befehlszeilenschnittstelle",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Die Originaldatei als Version mit der Bezeichnung \"Vor Texterkennung (OC)\" beibehalten und vom automatischen Ablauf ausschließen."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
