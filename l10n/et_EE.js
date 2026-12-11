@@ -51,6 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Säilita algne faili muutmise kuupäev",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Loo tekstituvastuse abil töödeldud faili kõrvale .txt vormingus kaasnev andmefail, kus salvestub tuvastatud tekst.",
     "Create sidecar text file" : "Loo kaasnev andmefail",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "Lisa täiendavad ocrmypdf-i argumendid siia. Turvapõhjustel on lubatud siinkohal vaid osade ocrmypdf-i argumentide kasutamine (lisateavet leiad rakenduse juhendist).",
     "Custom ocrMyPdf CLI arguments" : "OCRmyPDF CLI argumendid",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Säilita algne fail sellisena, et ta on märgitud tekstituvastuse eelseks ja välista ta aegumisreeglitest."
 },

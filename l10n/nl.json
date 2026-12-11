@@ -49,6 +49,7 @@
     "Keep original file modification date" : "Oorspronkelijke datum van bestandswijziging behouden",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Naast het verwerkte bestand een .txt-bestand maken met de herkende tekst.",
     "Create sidecar text file" : "Tekstbestand ernaast maken",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "Geef hier extra argumenten voor ocrmypdf op. Om veiligheidsredenen is maar een deel van de opties van ocrmypdf toegestaan (zie de documentatie van de app).",
     "Custom ocrMyPdf CLI arguments" : "Aangepaste argumenten voor ocrMyPdf CLI",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Het oorspronkelijke bestand bewaren als versie met het label Voor OC en uitsluiten van automatisch verlopen."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
