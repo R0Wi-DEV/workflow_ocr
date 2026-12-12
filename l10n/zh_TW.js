@@ -51,6 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "保留原始檔案修改日期",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "在 OCR 處理過的檔案旁建立一個 .txt 副檔名檔案，該檔案應包含已擷取的文字內容。",
     "Create sidecar text file" : "建立附屬文字檔",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "請在此處傳入 ocrmypdf 的其他引數。基於安全考量，僅允許使用 ocrmypdf 選項中的一部分（請參閱應用程式說明文件）。",
     "Custom ocrMyPdf CLI arguments" : "自訂 ocrMyPdf CLI 引數",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "保留原始檔案作為標記為「OC 前」的版本，並將其排除於自動過期機制之外。"
 },
