@@ -51,6 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Coinnigh dáta modhnaithe an chomhaid bhunaidh",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Cruthaigh comhad taobhlíne .txt in aice leis an gcomhad próiseáilte OCR ina bhfuil an téacs eastósctha.",
     "Create sidecar text file" : "Cruthaigh comhad téacs taobhcharr",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "Cuir argóintí breise le haghaidh ocrmypdf isteach anseo. Ar chúiseanna slándála, ní cheadaítear ach fo-shraith de na roghanna ocrmypdf (féach doiciméadú an fheidhmchláir).",
     "Custom ocrMyPdf CLI arguments" : "Argóintí CLI saincheaptha ocrMyPdf",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Coinnigh an comhad bunaidh mar leagan atá lipéadaithe Roimh OC agus eisiamh é ó dhul in éag uathoibríoch."
 },
