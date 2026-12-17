@@ -51,6 +51,7 @@ OC.L10N.register(
     "Keep original file modification date" : "Manter a data original de modificação do arquivo",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Crie um arquivo .txt sidecar ao lado do arquivo processado por OCR contendo o texto extraído.",
     "Create sidecar text file" : "Criar arquivo de texto sidecar",
+    "Pass additional ocrmypdf arguments here. For security reasons only a subset of ocrmypdf options is allowed (see the app documentation)." : "Passe aqui argumentos adicionais do ocrmypdf. Por motivos de segurança, apenas um subconjunto das opções do ocrmypdf é permitido (consulte a documentação do aplicativo).",
     "Custom ocrMyPdf CLI arguments" : "Argumentos personalizados da ILC do ocrMyPdf",
     "Keep the original file as a version labeled Before OC and exclude it from automatic expiration." : "Mantenha o arquivo original como uma versão rotulada como Antes do OC e exclua-o da expiração automática."
 },
