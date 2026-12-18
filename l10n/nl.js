@@ -41,7 +41,7 @@ OC.L10N.register(
     "Skip notifications for ocrmypdf error code 8 (for example password protected PDFs)" : "Geen meldingen voor ocrmypdf-foutcode 8 (bijvoorbeeld met een wachtwoord beveiligde pdf's)",
     "Skip for encrypted PDFs" : "Overslaan bij versleutelde pdf's",
     "Send a notification when OCR processing completes successfully." : "Een melding sturen als de OCR-verwerking is voltooid.",
-    "Send success notification" : "Succesmelding versturen",
+    "Send success notification" : "Succesmelding verzenden",
     "Other settings" : "Overige instellingen",
     "Try to remove colored backgrounds before OCR. Compatible only with ocrmypdf versions prior to 13 and incompatible with redo OCR mode." : "Probeer gekleurde achtergronden te verwijderen vóór OCR. Werkt alleen met ocrmypdf-versies vóór 13 en niet met de modus OCR opnieuw uitvoeren.",
     "Remove background" : "Achtergrond verwijderen",
