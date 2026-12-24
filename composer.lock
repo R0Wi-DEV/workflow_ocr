@@ -1800,12 +1800,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nextcloud-deps/ocp.git",
-                "reference": "468e33f88211b8befea444743b0b2de3decf7aa4"
+                "reference": "7d4e4eaf452f8c83e9bda14716b6db0d469738df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nextcloud-deps/ocp/zipball/468e33f88211b8befea444743b0b2de3decf7aa4",
-                "reference": "468e33f88211b8befea444743b0b2de3decf7aa4",
+                "url": "https://api.github.com/repos/nextcloud-deps/ocp/zipball/7d4e4eaf452f8c83e9bda14716b6db0d469738df",
+                "reference": "7d4e4eaf452f8c83e9bda14716b6db0d469738df",
                 "shasum": ""
             },
             "require": {
@@ -1846,8 +1846,8 @@
                 "issues": "https://github.com/nextcloud-deps/ocp/issues",
                 "source": "https://github.com/nextcloud-deps/ocp/tree/master"
             },
-            "time": "2026-12-22T12:44:34+00:00",
-            "published-time": "2026-12-22T12:44:39+00:00"
+            "time": "2026-12-24T03:59:58+00:00",
+            "published-time": "2026-12-24T04:00:04+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -4217,16 +4217,16 @@
         },
         {
             "name": "spatie/array-to-xml",
-            "version": "3.4.10",
+            "version": "3.4.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/array-to-xml.git",
-                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94"
+                "reference": "8a7a958e2789d2c283879a4d49da4b479a7f82a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
-                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
+                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/8a7a958e2789d2c283879a4d49da4b479a7f82a6",
+                "reference": "8a7a958e2789d2c283879a4d49da4b479a7f82a6",
                 "shasum": ""
             },
             "require": {
@@ -4269,7 +4269,7 @@
                 "xml"
             ],
             "support": {
-                "source": "https://github.com/spatie/array-to-xml/tree/3.4.10"
+                "source": "https://github.com/spatie/array-to-xml/tree/3.4.11"
             },
             "funding": [
                 {
@@ -4281,8 +4281,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T09:39:01+00:00",
-            "published-time": "2026-12-17T09:43:20+00:00"
+            "time": "2026-12-23T10:10:31+00:00",
+            "published-time": "2026-12-23T10:13:05+00:00"
         },
         {
             "name": "staabm/side-effects-detector",
