@@ -47,7 +47,7 @@ OC.L10N.register(
     "Remove background" : "Ta bort bakgrunden",
     "Keep the original file as a version labeled Before OCR and exclude it from automatic expiration." : "Behåll originalfilen som en version med etiketten Före OCR och undanta den från automatisk utgång.",
     "Keep original file version" : "Behåll originalfilens version",
-    "Restore the original modification date on the new file version for consistent sorting." : "Återställ det ursprungliga ändringsdatumet för den nya filversionen så att sorteringen blir konsekvent.",
+    "Restore the original modification date on the new file version for consistent sorting." : "Återställ det ursprungliga ändringsdatumet för den nya filversionen så att sorteringen blir enhetlig.",
     "Keep original file modification date" : "Behåll originalfilens ändringsdatum",
     "Create a .txt sidecar file next to the OCR processed file containing the extracted text." : "Skapa en tillhörande TXT-fil bredvid den OCR-behandlade filen med den extraherade texten.",
     "Create sidecar text file" : "Skapa tillhörande textfil",
