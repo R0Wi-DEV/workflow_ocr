@@ -1800,12 +1800,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nextcloud-deps/ocp.git",
-                "reference": "98ad9e01b6986d14f45eec44cdee380070441bd7"
+                "reference": "d8e23f35ad3a891d30e2cc53637449ca6bd67a3d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nextcloud-deps/ocp/zipball/98ad9e01b6986d14f45eec44cdee380070441bd7",
-                "reference": "98ad9e01b6986d14f45eec44cdee380070441bd7",
+                "url": "https://api.github.com/repos/nextcloud-deps/ocp/zipball/d8e23f35ad3a891d30e2cc53637449ca6bd67a3d",
+                "reference": "d8e23f35ad3a891d30e2cc53637449ca6bd67a3d",
                 "shasum": ""
             },
             "require": {
@@ -1846,8 +1846,8 @@
                 "issues": "https://github.com/nextcloud-deps/ocp/issues",
                 "source": "https://github.com/nextcloud-deps/ocp/tree/master"
             },
-            "time": "2026-12-25T03:47:02+00:00",
-            "published-time": "2026-12-25T03:47:08+00:00"
+            "time": "2026-12-31T04:13:47+00:00",
+            "published-time": "2026-12-31T04:13:52+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -4334,16 +4334,16 @@
         },
         {
             "name": "symfony/console",
-            "version": "v7.4.27",
+            "version": "v7.4.28",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6"
+                "reference": "50e442af6d8fb558366a3486a89c866c70c6f32d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
-                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
+                "url": "https://api.github.com/repos/symfony/console/zipball/50e442af6d8fb558366a3486a89c866c70c6f32d",
+                "reference": "50e442af6d8fb558366a3486a89c866c70c6f32d",
                 "shasum": ""
             },
             "require": {
@@ -4408,7 +4408,7 @@
                 "terminal"
             ],
             "support": {
-                "source": "https://github.com/symfony/console/tree/v7.4.27"
+                "source": "https://github.com/symfony/console/tree/v7.4.28"
             },
             "funding": [
                 {
@@ -4428,8 +4428,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T12:39:00+00:00",
-            "published-time": "2026-12-16T08:29:45+00:00"
+            "time": "2026-12-29T11:06:42+00:00",
+            "published-time": "2026-12-30T10:59:18+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -4505,16 +4505,16 @@
         },
         {
             "name": "symfony/filesystem",
-            "version": "v7.4.27",
+            "version": "v7.4.28",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/filesystem.git",
-                "reference": "f9a55e92503cecd7d269ad172f504843ea3e754c"
+                "reference": "511b276e8536884a669d7b227214cb25a823c073"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/filesystem/zipball/f9a55e92503cecd7d269ad172f504843ea3e754c",
-                "reference": "f9a55e92503cecd7d269ad172f504843ea3e754c",
+                "url": "https://api.github.com/repos/symfony/filesystem/zipball/511b276e8536884a669d7b227214cb25a823c073",
+                "reference": "511b276e8536884a669d7b227214cb25a823c073",
                 "shasum": ""
             },
             "require": {
@@ -4551,7 +4551,7 @@
             "description": "Provides basic utilities for the filesystem",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/filesystem/tree/v7.4.27"
+                "source": "https://github.com/symfony/filesystem/tree/v7.4.28"
             },
             "funding": [
                 {
@@ -4571,8 +4571,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T12:29:56+00:00",
-            "published-time": "2026-12-16T08:29:27+00:00"
+            "time": "2026-12-29T04:12:43+00:00",
+            "published-time": "2026-12-30T10:59:27+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
