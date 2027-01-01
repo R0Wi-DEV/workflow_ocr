@@ -20,7 +20,8 @@
 		"test:integration": "vitest run src/test/integration-test",
 		"test:debug": "vitest --watch",
 		"lint": "eslint \"src/**/*.{js,vue}\" && stylelint \"src/**/*.{css,scss,vue}\"",
-		"lint:fix": "eslint \"src/**/*.{js,vue}\" --fix && stylelint \"src/**/*.{css,scss,vue}\" --fix"
+		"lint:fix": "eslint \"src/**/*.{js,vue}\" --fix && stylelint \"src/**/*.{css,scss,vue}\" --fix",
+		"audit:mcp": "npx --yes agent-config-guard@0.1.2 scan .mcp.json"
 	},
 	"dependencies": {
 		"@nextcloud/axios": "^2.5.2",
